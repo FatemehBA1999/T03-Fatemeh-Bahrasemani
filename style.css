@@ -23,6 +23,7 @@ html {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  min-width: 0;
 }
 .main-nav__item_rigth {
   padding: 1rem;
@@ -30,6 +31,7 @@ html {
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
+  min-width: 0;
 }
 .main-nav__item_left {
   padding: 1rem;
@@ -39,6 +41,7 @@ html {
   gap: 1rem;
   background-color: #f7f7f7;
   border-radius: 16px;
+  min-width: 0;
 }
 .inputs__groups_rigth {
   display: flex;
@@ -66,6 +69,7 @@ html {
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
+  min-width: 0;
 }
 input,
 select,
@@ -77,10 +81,10 @@ textarea {
   font-weight: 500;
   padding: 10px;
 }
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
+:focus-visible {
+  outline: 2px solid #cc312d;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 textarea {
   height: 100px;
@@ -165,7 +169,8 @@ textarea {
   padding: 10px 8px;
   border-radius: 26px;
 }
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
   width: 20px;
   height: 20px;
   appearance: none;
@@ -179,14 +184,16 @@ input[type="checkbox"] {
   margin: 10px;
 }
 
-/* Change the background color when checkbox is checked */
-input[type="checkbox"]:checked {
+/* Change the background color when checked */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
   background-color: #cc312d;
   border: 1px solid #7c7f8480;
 }
 
 /* Add a check mark when checked */
-input[type="checkbox"]:checked::after {
+input[type="checkbox"]:checked::after,
+input[type="radio"]:checked::after {
   content: "";
   position: absolute;
   left: 7px;
@@ -276,6 +283,7 @@ option {
   height: 100%;
   gap: 1rem;
   width: 100%;
+  min-width: 0;
 }
 .product__content_card__left,
 .product_number__card_left {
