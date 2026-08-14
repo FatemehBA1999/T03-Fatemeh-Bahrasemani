@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="rtl">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,10 +7,43 @@
     <title>Document</title>
   </head>
   <body>
-    <div class="container">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="ic-plus" viewBox="0 0 16 16">
+          <path
+            d="M4 8H8M8 8H12M8 8V12M8 8V4"
+            stroke="#1A1814"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M4 8H8M8 8H12M8 8V12M8 8V4"
+            stroke="black"
+            stroke-opacity="0.2"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="ic-trash" viewBox="0 0 20 20">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M10 1.25C8.62437 1.25 7.38967 2.15103 6.99186 3.47704L6.97463 3.53449C5.65627 3.68154 4.346 3.925 3.05445 4.26488L1.92427 4.5623C1.59046 4.65014 1.39106 4.99197 1.47891 5.32578C1.56675 5.65959 1.90857 5.85899 2.24239 5.77114L3.37257 5.47373C7.7169 4.33048 12.2831 4.33048 16.6274 5.47373L17.7576 5.77114C18.0914 5.85899 18.4332 5.65959 18.5211 5.32578C18.6089 4.99197 18.4095 4.65014 18.0757 4.5623L16.9455 4.26488C15.654 3.925 14.3437 3.68154 13.0254 3.53449L13.0081 3.47704C12.6103 2.15103 11.3756 1.25 10 1.25ZM11.624 3.41465C11.2889 2.85903 10.6742 2.5 10 2.5C9.32581 2.5 8.71108 2.85903 8.376 3.41465C9.4577 3.35017 10.5423 3.35017 11.624 3.41465Z"
+            fill="#CC312D"
+          />
+          <path
+            d="M3.25562 6.21335C3.59812 6.17043 3.91056 6.41328 3.95348 6.75578L5.06804 15.65C5.18559 16.588 5.9831 17.2918 6.92849 17.2918H13.0715C14.0169 17.2918 14.8144 16.588 14.932 15.65L16.0465 6.75578C16.0894 6.41328 16.4019 6.17043 16.7444 6.21335C17.0869 6.25627 17.3297 6.56871 17.2868 6.91121L16.1723 15.8054C15.9763 17.3688 14.6471 18.5418 13.0715 18.5418H6.92849C5.35284 18.5418 4.02366 17.3688 3.82774 15.8054L2.71318 6.91121C2.67026 6.56871 2.91312 6.25627 3.25562 6.21335Z"
+            fill="#CC312D"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main class="container">
       <div class="main_nav">
         <div class="main-nav__list">
-          <div class="main-nav__item_rigth">
+          <section class="main-nav__item_rigth">
             <div class="card__items_head_rigth">
               <h1 class="card__header"><span>اطلاعات کاربری </span>شما</h1>
               <div class="inputs__groups_rigth">
@@ -18,12 +51,12 @@
                   <h4>اطلاعات تحویل گیرنده</h4>
                   <div class="card_input_groups">
                     <div class="card_input_group">
-                      <label for="name">نام و نام خانوادگی</label>
-                      <input type="text" id="name" />
+                      <label for="fld-name">نام و نام خانوادگی</label>
+                      <input type="text" id="fld-name" />
                     </div>
                     <div class="card_input_group">
-                      <label for="name">شماره تماس گیرنده</label>
-                      <input type="number" is="name" />
+                      <label for="fld-phone">شماره تماس گیرنده</label>
+                      <input type="number" id="fld-phone" />
                     </div>
                   </div>
                 </div>
@@ -51,8 +84,8 @@
                   </div>
                   <div class="card_input_groups">
                     <div class="card_input_group">
-                      <label for="county">استان</label>
-                      <select name="" id="county">
+                      <label for="fld-province">استان</label>
+                      <select name="" id="fld-province">
                         <button>
                           <selectedcontent></selectedcontent>
                           <svg
@@ -78,8 +111,8 @@
                       </select>
                     </div>
                     <div class="card_input_group">
-                      <label for="county">شهر</label>
-                      <select name="" id="county">
+                      <label for="fld-city">شهر</label>
+                      <select name="" id="fld-city">
                         <button>
                           <selectedcontent></selectedcontent>
                           <svg
@@ -107,18 +140,18 @@
                   </div>
                   <div class="card_input_groups">
                     <div class="card_input_group">
-                      <label for="number">پلاک</label>
-                      <input type="number" id="number" maxlength="4" />
+                      <label for="fld-plaque">پلاک</label>
+                      <input type="number" id="fld-plaque" maxlength="4" />
                     </div>
                     <div class="card_input_group">
-                      <label for="number">کد پستی</label>
-                      <input type="number" id="number" maxlength="8" />
+                      <label for="fld-postal">کد پستی</label>
+                      <input type="number" id="fld-postal" maxlength="8" />
                     </div>
                   </div>
                   <div class="card_input_groups">
                     <div class="card_input_group">
-                      <label for="number">نشانی پستی</label>
-                      <textarea name="" id=""></textarea>
+                      <label for="fld-address">نشانی پستی</label>
+                      <textarea id="fld-address"></textarea>
                     </div>
                   </div>
                 </div>
@@ -137,9 +170,9 @@
                 <div></div>
               </div>
               <div class="card__body__footer_rigth">
-                <div class="card__item__body_footer_rigth_1">
+                <label class="card__item__body_footer_rigth_1">
                   <div class="card__item_content__footer_rigth_1">
-                    <input type="checkbox" name="" id="" />
+                    <input type="radio" name="ship" checked />
                     <span>تیپاکس با بیمه (1 تا 3 روز کاری)</span>
                   </div>
                   <span
@@ -148,10 +181,10 @@
                       >تومان</span
                     ></span
                   >
-                </div>
-                <div class="card__item__body_footer_rigth_2">
+                </label>
+                <label class="card__item__body_footer_rigth_2">
                   <div class="card__item_content__footer_rigth_1">
-                    <input type="checkbox" name="" id="" />
+                    <input type="radio" name="ship" />
                     <span>پست پیشتاز (2 تا 5روز کاری)</span>
                   </div>
                   <span
@@ -160,11 +193,11 @@
                       >تومان</span
                     ></span
                   >
-                </div>
+                </label>
               </div>
             </div>
-          </div>
-          <div class="main-nav__item_left">
+          </section>
+          <aside class="main-nav__item_left">
             <div class="main-nav__list_head_left">
               <h4 class="card__header_head_left">
                 <span> اطلاعات</span>
@@ -224,49 +257,14 @@
                       >
                       <div class="product_number_icon_card__left">
                         <span>
-                          <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M4 8H8M8 8H12M8 8V12M8 8V4"
-                              stroke="#1A1814"
-                              stroke-width="1.2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
-                            <path
-                              d="M4 8H8M8 8H12M8 8V12M8 8V4"
-                              stroke="black"
-                              stroke-opacity="0.2"
-                              stroke-width="1.2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
+                          <svg width="16" height="16" viewBox="0 0 16 16">
+                            <use xlink:href="#ic-plus" />
                           </svg>
                         </span>
                         <span>1</span>
                         <span
-                          ><svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              clip-rule="evenodd"
-                              d="M10 1.25C8.62437 1.25 7.38967 2.15103 6.99186 3.47704L6.97463 3.53449C5.65627 3.68154 4.346 3.925 3.05445 4.26488L1.92427 4.5623C1.59046 4.65014 1.39106 4.99197 1.47891 5.32578C1.56675 5.65959 1.90857 5.85899 2.24239 5.77114L3.37257 5.47373C7.7169 4.33048 12.2831 4.33048 16.6274 5.47373L17.7576 5.77114C18.0914 5.85899 18.4332 5.65959 18.5211 5.32578C18.6089 4.99197 18.4095 4.65014 18.0757 4.5623L16.9455 4.26488C15.654 3.925 14.3437 3.68154 13.0254 3.53449L13.0081 3.47704C12.6103 2.15103 11.3756 1.25 10 1.25ZM11.624 3.41465C11.2889 2.85903 10.6742 2.5 10 2.5C9.32581 2.5 8.71108 2.85903 8.376 3.41465C9.4577 3.35017 10.5423 3.35017 11.624 3.41465Z"
-                              fill="#CC312D"
-                            />
-                            <path
-                              d="M3.25562 6.21335C3.59812 6.17043 3.91056 6.41328 3.95348 6.75578L5.06804 15.65C5.18559 16.588 5.9831 17.2918 6.92849 17.2918H13.0715C14.0169 17.2918 14.8144 16.588 14.932 15.65L16.0465 6.75578C16.0894 6.41328 16.4019 6.17043 16.7444 6.21335C17.0869 6.25627 17.3297 6.56871 17.2868 6.91121L16.1723 15.8054C15.9763 17.3688 14.6471 18.5418 13.0715 18.5418H6.92849C5.35284 18.5418 4.02366 17.3688 3.82774 15.8054L2.71318 6.91121C2.67026 6.56871 2.91312 6.25627 3.25562 6.21335Z"
-                              fill="#CC312D"
-                            /></svg
+                          ><svg width="20" height="20" viewBox="0 0 20 20">
+                            <use xlink:href="#ic-trash" /></svg
                         ></span>
                       </div>
                     </div>
@@ -325,49 +323,14 @@
                       >
                       <div class="product_number_icon_card__left">
                         <span>
-                          <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M4 8H8M8 8H12M8 8V12M8 8V4"
-                              stroke="#1A1814"
-                              stroke-width="1.2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
-                            <path
-                              d="M4 8H8M8 8H12M8 8V12M8 8V4"
-                              stroke="black"
-                              stroke-opacity="0.2"
-                              stroke-width="1.2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
+                          <svg width="16" height="16" viewBox="0 0 16 16">
+                            <use xlink:href="#ic-plus" />
                           </svg>
                         </span>
                         <span>1</span>
                         <span
-                          ><svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              clip-rule="evenodd"
-                              d="M10 1.25C8.62437 1.25 7.38967 2.15103 6.99186 3.47704L6.97463 3.53449C5.65627 3.68154 4.346 3.925 3.05445 4.26488L1.92427 4.5623C1.59046 4.65014 1.39106 4.99197 1.47891 5.32578C1.56675 5.65959 1.90857 5.85899 2.24239 5.77114L3.37257 5.47373C7.7169 4.33048 12.2831 4.33048 16.6274 5.47373L17.7576 5.77114C18.0914 5.85899 18.4332 5.65959 18.5211 5.32578C18.6089 4.99197 18.4095 4.65014 18.0757 4.5623L16.9455 4.26488C15.654 3.925 14.3437 3.68154 13.0254 3.53449L13.0081 3.47704C12.6103 2.15103 11.3756 1.25 10 1.25ZM11.624 3.41465C11.2889 2.85903 10.6742 2.5 10 2.5C9.32581 2.5 8.71108 2.85903 8.376 3.41465C9.4577 3.35017 10.5423 3.35017 11.624 3.41465Z"
-                              fill="#CC312D"
-                            />
-                            <path
-                              d="M3.25562 6.21335C3.59812 6.17043 3.91056 6.41328 3.95348 6.75578L5.06804 15.65C5.18559 16.588 5.9831 17.2918 6.92849 17.2918H13.0715C14.0169 17.2918 14.8144 16.588 14.932 15.65L16.0465 6.75578C16.0894 6.41328 16.4019 6.17043 16.7444 6.21335C17.0869 6.25627 17.3297 6.56871 17.2868 6.91121L16.1723 15.8054C15.9763 17.3688 14.6471 18.5418 13.0715 18.5418H6.92849C5.35284 18.5418 4.02366 17.3688 3.82774 15.8054L2.71318 6.91121C2.67026 6.56871 2.91312 6.25627 3.25562 6.21335Z"
-                              fill="#CC312D"
-                            /></svg
+                          ><svg width="20" height="20" viewBox="0 0 20 20">
+                            <use xlink:href="#ic-trash" /></svg
                         ></span>
                       </div>
                     </div>
@@ -428,49 +391,14 @@
                       >
                       <div class="product_number_icon_card__left">
                         <span>
-                          <svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              d="M4 8H8M8 8H12M8 8V12M8 8V4"
-                              stroke="#1A1814"
-                              stroke-width="1.2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
-                            <path
-                              d="M4 8H8M8 8H12M8 8V12M8 8V4"
-                              stroke="black"
-                              stroke-opacity="0.2"
-                              stroke-width="1.2"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            />
+                          <svg width="16" height="16" viewBox="0 0 16 16">
+                            <use xlink:href="#ic-plus" />
                           </svg>
                         </span>
                         <span>1</span>
                         <span
-                          ><svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 20 20"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              clip-rule="evenodd"
-                              d="M10 1.25C8.62437 1.25 7.38967 2.15103 6.99186 3.47704L6.97463 3.53449C5.65627 3.68154 4.346 3.925 3.05445 4.26488L1.92427 4.5623C1.59046 4.65014 1.39106 4.99197 1.47891 5.32578C1.56675 5.65959 1.90857 5.85899 2.24239 5.77114L3.37257 5.47373C7.7169 4.33048 12.2831 4.33048 16.6274 5.47373L17.7576 5.77114C18.0914 5.85899 18.4332 5.65959 18.5211 5.32578C18.6089 4.99197 18.4095 4.65014 18.0757 4.5623L16.9455 4.26488C15.654 3.925 14.3437 3.68154 13.0254 3.53449L13.0081 3.47704C12.6103 2.15103 11.3756 1.25 10 1.25ZM11.624 3.41465C11.2889 2.85903 10.6742 2.5 10 2.5C9.32581 2.5 8.71108 2.85903 8.376 3.41465C9.4577 3.35017 10.5423 3.35017 11.624 3.41465Z"
-                              fill="#CC312D"
-                            />
-                            <path
-                              d="M3.25562 6.21335C3.59812 6.17043 3.91056 6.41328 3.95348 6.75578L5.06804 15.65C5.18559 16.588 5.9831 17.2918 6.92849 17.2918H13.0715C14.0169 17.2918 14.8144 16.588 14.932 15.65L16.0465 6.75578C16.0894 6.41328 16.4019 6.17043 16.7444 6.21335C17.0869 6.25627 17.3297 6.56871 17.2868 6.91121L16.1723 15.8054C15.9763 17.3688 14.6471 18.5418 13.0715 18.5418H6.92849C5.35284 18.5418 4.02366 17.3688 3.82774 15.8054L2.71318 6.91121C2.67026 6.56871 2.91312 6.25627 3.25562 6.21335Z"
-                              fill="#CC312D"
-                            /></svg
+                          ><svg width="20" height="20" viewBox="0 0 20 20">
+                            <use xlink:href="#ic-trash" /></svg
                         ></span>
                       </div>
                     </div>
@@ -562,9 +490,9 @@
                 <span>پرداخت و خرید محصول</span>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
-    </div>
+    </main>
   </body>
 </html>
